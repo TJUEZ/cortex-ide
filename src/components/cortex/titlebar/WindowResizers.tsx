@@ -29,7 +29,11 @@ export function WindowResizers() {
       await checkWindowState();
 
       unlisten = await appWindow.onResized(async () => {
-        await checkWindowState();
+        try {
+          await checkWindowState();
+        } catch (err) {
+          console.warn("Window state check failed:", err);
+        }
       });
     } catch {
       // Not in Tauri context
